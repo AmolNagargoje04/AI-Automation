@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background-color: #4c98af;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4c8eaf;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7e0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}">STUDENT INFO</a>
+        <a href="{% url 'report' %}">STUDENT REPORT</a>
+        <a href="{% url 'toppers' %}">TOPPERS</a>
+        <a href="{% url 'search' %}">SEARCH STUDENT</a>
+    </header>
+
+    <h2>🔖Student Records🔖</h2>
+
+    <table>
+        <tr>
+            <th>Registration No.</th>
+            <th>Student Name</th>
+            <th>Branch</th>
+            <th>Physics</th>
+            <th>Chemistry</th>
+            <th>Math</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.regno }}</td>
+            <td>{{ student.student_name }}</td>
+            <td>{{ student.branch }}</td>
+            <td>{{ student.phy }}</td>
+            <td>{{ student.chem }}</td>
+            <td>{{ student.math }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

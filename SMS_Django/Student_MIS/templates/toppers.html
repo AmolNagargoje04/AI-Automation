@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toppers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background-color: #af4c54;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #af4c4c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7e0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}">STUDENT INFO</a>
+        <a href="{% url 'report' %}">STUDENT REPORT</a>
+        <a href="{% url 'toppers' %}">TOPPERS</a>
+        <a href="{% url 'search' %}">SEARCH STUDENT</a>
+    </header>
+
+    <h1>Class Toppers</h1>
+
+    <h2>🥇Overall Topper🥇</h2>
+    <table>
+        <tr>
+            <th>Reg No</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Total Marks</th>
+        </tr>
+        <tr>
+            <td>{{ overall_topper.regno }}</td>
+            <td>{{ overall_topper.student_name }}</td>
+            <td>{{ overall_topper.branch }}</td>
+            <td>{{ overall_total }}</td>
+        </tr>
+    </table>
+
+    <h2>🥇Subject-wise Toppers🥇</h2>
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Reg No</th>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Marks</th>
+        </tr>
+        <tr>
+            <td>Physics</td>
+            <td>{{ phy_topper.regno }}</td>
+            <td>{{ phy_topper.student_name }}</td>
+            <td>{{ phy_topper.branch }}</td>
+            <td>{{ phy_topper.phy }}</td>
+        </tr>
+        <tr>
+            <td>Chemistry</td>
+            <td>{{ chem_topper.regno }}</td>
+            <td>{{ chem_topper.student_name }}</td>
+            <td>{{ chem_topper.branch }}</td>
+            <td>{{ chem_topper.chem }}</td>
+        </tr>
+        <tr>
+            <td>Math</td>
+            <td>{{ math_topper.regno }}</td>
+            <td>{{ math_topper.student_name }}</td>
+            <td>{{ math_topper.branch }}</td>
+            <td>{{ math_topper.math }}</td>
+        </tr>
+    </table>
+</body>
+</html>

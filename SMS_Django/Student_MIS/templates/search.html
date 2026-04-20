@@ -1,0 +1,129 @@
+<!-- templates/search.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Student</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background-color: #af9d4c;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        form {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        input, button {
+            padding: 8px 12px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #afac4c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7e0;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+   
+
+    <header>
+        <a href="{% url 'home' %}">STUDENT INFO</a>
+        <a href="{% url 'report' %}">STUDENT REPORT</a>
+        <a href="{% url 'toppers' %}">TOPPERS</a>
+        <a href="{% url 'search' %}">SEARCH STUDENT</a>
+    </header>
+
+    <h1>Search Student</h1>
+
+    <form method="GET" action="{% url 'search' %}">
+        <input type="text" name="q" placeholder="Enter student name" value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if students %}
+        <table>
+            <tr>
+                <th>Reg No</th>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>Physics</th>
+                <th>Chemistry</th>
+                <th>Math</th>
+            </tr>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.regno }}</td>
+                    <td>{{ student.student_name }}</td>
+                    <td>{{ student.branch }}</td>
+                    <td>{{ student.phy }}</td>
+                    <td>{{ student.chem }}</td>
+                    <td>{{ student.math }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% elif request.GET.q %}
+        <p>No students found with name "{{ request.GET.q }}"</p>
+    {% endif %}
+
+
+    
+</body>
+</html>
